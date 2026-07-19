@@ -1,0 +1,53 @@
+---
+const { title = "System Prompt" } = Astro.props;
+---
+
+<div class="prompt-box">
+  <div class="prompt-box-header">
+    <span>{title}</span>
+    <button class="copy-btn" onclick="copyPrompt(this)">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+      </svg>
+    </button>
+  </div>
+  <div class="prompt-box-content">
+    <slot />
+  </div>
+</div>
+
+<script is:inline>
+  function copyPrompt(button) {
+    const box = button.closest('.prompt-box');
+    const content = box.querySelector('.prompt-box-content').innerText;
+    
+    navigator.clipboard.writeText(content).then(() => {
+      const originalSVG = button.innerHTML;
+      button.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+      
+      setTimeout(() => {
+        button.innerHTML = originalSVG;
+      }, 2000);
+    });
+  }
+</script>
+
+<style>
+  .copy-btn {
+    background: transparent;
+    border: none;
+    color: var(--sl-color-text-accent);
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+  }
+  
+  .copy-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+  }
+</style>

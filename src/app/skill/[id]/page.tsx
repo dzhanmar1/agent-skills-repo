@@ -193,12 +193,20 @@ export default function SkillEditor({ params }: { params: Promise<{ id: string }
       if (!apiKey) throw new Error("Gemini API key is missing.");
 
       const prompt = `Вы эксперт. Верни строго JSON.
+ВАЖНОЕ ПРАВИЛО: Все текстовые поля (название, описание, заголовки команд) должны быть СТРОГО НА РУССКОМ ЯЗЫКЕ.
+ОПРЕДЕЛЕНИЕ КАТЕГОРИИ: Выбери одну из следующих категорий (поле category):
+- "skill": если это навык/плагин для ИИ-агента.
+- "tool": если это утилита, CLI-скрипт, библиотека или инструмент для разработчика.
+- "soft": если это полноценная программа, десктопное приложение (например, OpenMontage, браузеры и т.д.).
+- "prompt": если это текстовый промпт.
+- "other": если ничего не подошло.
+
 {
-  "name": "Название",
-  "description": "Описание",
-  "category": "skill",
+  "name": "Название проекта (можно оставить на англ, если это бренд)",
+  "description": "Подробное описание проекта (СТРОГО НА РУССКОМ)",
+  "category": "tool",
   "install_command": "Команда установки",
-  "commands": [ { "title": "Название", "command": "Команда", "is_favorite": true } ]
+  "commands": [ { "title": "Описание команды (НА РУССКОМ)", "command": "Команда", "is_favorite": true } ]
 }
 README:
 ${readmeText.substring(0, 15000)}

@@ -10,6 +10,10 @@ export const metadata: Metadata = {
   description: "A premium repository for AI Prompts and Skills",
 };
 
+export const viewport = {
+  themeColor: "#000000",
+};
+
 export default function RootLayout({
   children,
 }: {

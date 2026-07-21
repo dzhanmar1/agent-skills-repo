@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { supabase, type AISkill } from "@/lib/supabase";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, type Variants } from "framer-motion";
 import { Wrench, Terminal, Cpu, Layout, FileCode2, Search, Plus, Zap, Bookmark } from "lucide-react";
 
 const categoryMap: { [key: string]: { label: string; colorClass: string; icon: any } } = {
@@ -81,7 +81,7 @@ export default function Home() {
     }
   };
 
-  const container = {
+  const container: Variants = {
     hidden: { opacity: 0 },
     show: {
       opacity: 1,
@@ -89,9 +89,9 @@ export default function Home() {
     }
   };
 
-  const item = {
+  const item: Variants = {
     hidden: { opacity: 0, y: 10 },
-    show: { opacity: 1, y: 0, transition: { type: "spring" as const, stiffness: 400, damping: 30 } }
+    show: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 400, damping: 30 } }
   };
 
 

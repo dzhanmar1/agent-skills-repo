@@ -355,3 +355,56 @@ input, textarea, select, button {
   color: #000000;
   font-weight: 500;
 }
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .app-container {
+    flex-direction: column;
+    overflow-y: auto;
+  }
+  .sidebar {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid var(--border-dim);
+    padding: 1rem;
+  }
+  .category-menu {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .main-content {
+    overflow-y: visible;
+  }
+  .bento-grid {
+    grid-template-columns: 1fr;
+    padding: 1rem;
+  }
+  .ide-layout {
+    flex-direction: column;
+    height: auto;
+  }
+  .ide-layout > div:first-child {
+    /* Side Nav inside skill page */
+    width: 100% !important;
+    height: 60px;
+    border-right: none !important;
+    border-bottom: 1px solid var(--border-dim);
+    flex-direction: row !important;
+    padding: 0 1rem !important;
+    align-items: center;
+  }
+  .ide-left {
+    width: 100%;
+    max-width: none;
+    border-right: none;
+    border-bottom: 1px solid var(--border-dim);
+    padding: 1rem;
+  }
+  .ide-right {
+    padding: 1rem;
+  }
+  .inline-title {
+    font-size: 1.5rem;
+  }
+}

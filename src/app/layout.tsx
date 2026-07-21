@@ -1,24 +1,24 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { Inter, Outfit } from "next/font/google";
+
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+const outfit = Outfit({ subsets: ["latin"], variable: "--font-outfit" });
 
 export const metadata: Metadata = {
-  title: "Agent Workspace",
-  description: "Convenient Notion-like notes for AI skills",
+  title: "AI Skills Base",
+  description: "A premium repository for AI Prompts and Skills",
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{
+}: {
   children: React.ReactNode;
-}>) {
+}) {
   return (
     <html lang="en">
-      <body>
-        <div className="container">
-          <header className="header">
-            <h1>Agent Workspace</h1>
-            <a href="/note/new" className="btn">+ New Note</a>
-          </header>
+      <body className={`${inter.variable} ${outfit.variable}`}>
+        <div className="app-container">
           {children}
         </div>
       </body>

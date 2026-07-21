@@ -1,13 +1,18 @@
--- Run this script in the Supabase SQL Editor to create the notes table
+-- Run this script in the Supabase SQL Editor
 
-CREATE TABLE notes (
+CREATE TABLE ai_skills (
   id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
-  title TEXT NOT NULL,
-  content TEXT NOT NULL,
+  name TEXT NOT NULL,
+  description TEXT,
+  repo_url TEXT,
   category TEXT,
+  install_command TEXT,
+  is_favorite BOOLEAN DEFAULT false,
+  commands JSONB DEFAULT '[]'::jsonb,
   created_at TIMESTAMP WITH TIME ZONE DEFAULT timezone('utc'::text, now()) NOT NULL
 );
 
--- Disable Row Level Security temporarily for prototype purposes
--- (Alternatively, you can enable RLS and create public policies)
-ALTER TABLE notes DISABLE ROW LEVEL SECURITY;
+-- If the table already exists, run this to update it:
+-- ALTER TABLE ai_skills ADD COLUMN IF NOT EXISTS install_command TEXT;
+
+ALTER TABLE ai_skills DISABLE ROW LEVEL SECURITY;
